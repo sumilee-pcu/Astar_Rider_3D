@@ -103,21 +103,21 @@ namespace DeliveryKing3D.EditorTools
 
         private static void CreateBuildings()
         {
-            // 6개 빌딩 — Kenney City Commercial 다양한 building
+            // 8개 빌딩 — 도시 느낌 확장, 크기 키움
             string[] models = {
-                "building-a", "building-b", "building-c",
-                "building-d", "building-e", "building-f"
+                "building-a", "building-b", "building-c", "building-d",
+                "building-e", "building-f", "building-g", "building-h"
             };
             Vector3[] positions = {
-                new(-15, 0, -15), new(15, 0, -15), new(-18, 0,  0),
-                new( 18, 0,   0), new(-15, 0, 15), new(15, 0, 15),
+                new(-15, 0, -15), new( 15, 0, -15), new(-18, 0,   0), new( 18, 0,   0),
+                new(-15, 0,  15), new( 15, 0,  15), new(  0, 0, -18), new(  0, 0,  18),
             };
             for (int i = 0; i < positions.Length; i++)
             {
                 var b = LoadFBX($"{K}CityCommercial/Models/FBX format/{models[i]}.fbx");
                 if (b == null) continue;
                 b.transform.position = positions[i];
-                b.transform.localScale = Vector3.one * 2.5f; // 작은 모델이라 키움
+                b.transform.localScale = Vector3.one * 5f; // 학생이 잘 보이게 크게
                 b.name = $"Building_{models[i]}";
                 EnsureCollider(b);
             }
@@ -153,13 +153,12 @@ namespace DeliveryKing3D.EditorTools
             var car = LoadFBX($"{K}CarKit/Models/FBX format/delivery.fbx");
             if (car == null)
             {
-                // 폴백: Cube
                 car = GameObject.CreatePrimitive(PrimitiveType.Cube);
                 car.transform.localScale = new Vector3(1.5f, 1f, 2f);
             }
             car.name = "DeliveryVehicle";
-            car.transform.position = new Vector3(0, 0, -3);
-            car.transform.localScale = Vector3.one * 1.5f;
+            car.transform.position = new Vector3(0, 0.5f, -3);
+            car.transform.localScale = Vector3.one * 3f; // 키워서 가시성 ↑
 
             var agent = car.AddComponent<NavMeshAgent>();
             agent.baseOffset = 0f;
