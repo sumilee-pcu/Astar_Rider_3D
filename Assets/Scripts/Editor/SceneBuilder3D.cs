@@ -157,8 +157,8 @@ namespace DeliveryKing3D.EditorTools
                 car.transform.localScale = new Vector3(1.5f, 1f, 2f);
             }
             car.name = "DeliveryVehicle";
-            car.transform.position = new Vector3(0, 0.5f, -3);
-            car.transform.localScale = Vector3.one * 3f; // 키워서 가시성 ↑
+            car.transform.position = new Vector3(0, 0f, -3);
+            car.transform.localScale = Vector3.one * 1.5f; // 원래 크기
 
             var agent = car.AddComponent<NavMeshAgent>();
             agent.baseOffset = 0f;
